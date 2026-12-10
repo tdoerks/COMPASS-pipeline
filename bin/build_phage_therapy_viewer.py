@@ -256,10 +256,16 @@ def load_compass(path):
             classes_str = r.get('amr_classes', '') or ''
             genes_str   = r.get('top_amr_genes', '') or ''
             classes     = [c.lower() for c in parse_list(classes_str)]
-            last_resort = (any(c in LAST_RESORT_CLASSES for c in classes)
+            # Score resistance on mdr_classes (acquired genes + quinolone mutations, no intrinsic
+            # E. coli hits) when the summary has it. amr_classes includes chromosomal pmrB/glpT
+            # variants, which flagged ~90% of the 8k E. coli set as colistin/fosfomycin
+            # "last-resort". Older summaries without mdr_classes fall back to amr_classes.
+            res_str     = r['mdr_classes'] if 'mdr_classes' in r else classes_str
+            res_classes = [c.lower() for c in parse_list(res_str)]
+            last_resort = (any(c in LAST_RESORT_CLASSES for c in res_classes)
                            or bool(LAST_RESORT_GENES.search(genes_str)))
             n_prophages = int(num(r.get('num_prophages'), 0))
-            amr_s  = amr_burden_score(classes_str, genes_str)
+            amr_s  = amr_burden_score(res_str, genes_str)
             phg_s  = prophage_susceptibility_score(n_prophages)
             pt     = amr_s + phg_s
             tier   = priority_tier(pt, last_resort)

@@ -284,6 +284,57 @@ def parse_sistr(sistr_dir):
                 print(f"Warning: Could not parse SISTR results for {sistr_file}: {e}", file=sys.stderr)
     return sistr_data
 
+# AMRFinder 4.x renamed its columns; map them back to the 3.x names used below.
+AMRFINDER_V4_COLS = {'Element symbol': 'Gene symbol', 'Type': 'Element type',
+                     'Subtype': 'Element subtype'}
+
+
+def amr_mdr_summary(df):
+    """Per-sample AMR counts and MDR call from one AMRFinder table.
+
+    AMRFinder marks point mutations as Element type 'AMR' + Element subtype 'POINT'
+    (Method POINTX/POINTN/POINTP), not Element type 'POINT'. STRESS and VIRULENCE rows
+    (from --plus) are not antimicrobial resistance and are left out of AMR classes/MDR.
+
+    MDR = >=3 classes from acquired AMR genes plus QUINOLONE point mutations, excluding
+    intrinsic E. coli hits (EFFLUX class, chromosomal blaEC). Counting every class made
+    ~98% of the 8k E. coli set MDR (acrF/mdtM/emrD, blaEC, glpT_E448K, pmrB variants)."""
+    df = df.rename(columns=AMRFINDER_V4_COLS)
+    if 'Element type' in df.columns:
+        amr = df[df['Element type'] == 'AMR']
+    else:
+        amr = df
+    if 'Element subtype' in amr.columns:
+        is_point = amr['Element subtype'] == 'POINT'
+    elif 'Method' in amr.columns:
+        is_point = amr['Method'].astype(str).str.startswith('POINT')
+    else:
+        is_point = pd.Series(False, index=amr.index)
+    cls = amr['Class'].astype(str) if 'Class' in amr.columns else pd.Series('', index=amr.index)
+    sym = amr['Gene symbol'].astype(str) if 'Gene symbol' in amr.columns else pd.Series('', index=amr.index)
+    intrinsic = (cls == 'EFFLUX') | sym.str.startswith('blaEC')
+    counts_for_mdr = ~intrinsic & (~is_point | cls.str.contains('QUINOLONE'))
+
+    def classes(mask):
+        return sorted(c for c in cls[mask].unique() if c not in ('', 'nan'))
+
+    all_cls, mdr_cls = classes(pd.Series(True, index=amr.index)), classes(counts_for_mdr)
+    return {
+        'num_amr_genes':         int((~is_point).sum()),
+        'num_acquired_amr_genes': int((~is_point & ~intrinsic).sum()),
+        'num_point_mutations':   int(is_point.sum()),
+        'amr_classes':           ', '.join(all_cls) if all_cls else '-',
+        'mdr_classes':           ', '.join(mdr_cls) if mdr_cls else '-',
+        'mdr_status':            'Yes' if len(mdr_cls) >= 3 else 'No',
+        'mdr_status_all_classes': 'Yes' if len(all_cls) >= 3 else 'No',
+    }
+
+
+AMR_EMPTY = {'num_amr_genes': 0, 'num_acquired_amr_genes': 0, 'num_point_mutations': 0,
+             'amr_classes': '-', 'mdr_classes': '-', 'mdr_status': 'No',
+             'mdr_status_all_classes': 'No', 'top_amr_genes': '-', 'amrfinder_stx_genes': ''}
+
+
 def parse_amrfinder(amr_dir):
     """Parse AMRFinder+ AMR gene and point mutation results"""
     amr_data = {}
@@ -292,34 +343,14 @@ def parse_amrfinder(amr_dir):
         for amr_file in amr_path.glob('*_amr.tsv'):
             sample_id = amr_file.stem.replace('_amr', '')
             try:
-                df = pd.read_csv(amr_file, sep='\t')
+                df = pd.read_csv(amr_file, sep='\t').rename(columns=AMRFINDER_V4_COLS)
 
                 if df.empty:
-                    amr_data[sample_id] = {
-                        'num_amr_genes': 0,
-                        'num_point_mutations': 0,
-                        'amr_classes': '-',
-                        'mdr_status': 'No',
-                        'top_amr_genes': '-',
-                        'amrfinder_stx_genes': ''
-                    }
+                    amr_data[sample_id] = dict(AMR_EMPTY)
                 else:
-                    # Count genes vs point mutations
-                    genes = df[df['Element type'] == 'AMR'] if 'Element type' in df.columns else df
-                    mutations = df[df['Element type'] == 'POINT'] if 'Element type' in df.columns else pd.DataFrame()
-
-                    # Get AMR classes
-                    classes = []
-                    if 'Class' in df.columns:
-                        classes = [c for c in df['Class'].dropna().unique() if str(c) != 'nan']
-                    else:
-                        # Debug: Warn if Class column is missing
-                        if len(amr_data) < 5:  # Only print for first few samples to avoid spam
-                            print(f"Warning: 'Class' column not found in AMRFinder results for {sample_id}", file=sys.stderr)
-                            print(f"  Available columns: {list(df.columns)}", file=sys.stderr)
-
-                    # Determine MDR status (≥3 classes)
-                    mdr_status = 'Yes' if len(classes) >= 3 else 'No'
+                    if 'Class' not in df.columns and len(amr_data) < 5:
+                        print(f"Warning: 'Class' column not found in AMRFinder results for {sample_id}", file=sys.stderr)
+                        print(f"  Available columns: {list(df.columns)}", file=sys.stderr)
 
                     # Get top genes
                     top_genes = []
@@ -337,10 +368,7 @@ def parse_amrfinder(amr_dir):
                                 stx_genes.append(str(gene))
 
                     amr_data[sample_id] = {
-                        'num_amr_genes': len(genes),
-                        'num_point_mutations': len(mutations),
-                        'amr_classes': ', '.join(sorted(classes)) if classes else '-',
-                        'mdr_status': mdr_status,
+                        **amr_mdr_summary(df),
                         'top_amr_genes': ', '.join(top_genes) if top_genes else '-',
                         'amrfinder_stx_genes': ', '.join(sorted(set(stx_genes))) if stx_genes else ''
                     }
@@ -1507,7 +1535,8 @@ def generate_html_report(df, output_file, functional_diversity=None, multiqc_pat
     # We exclude only the columns that are COMPASS outputs, not input metadata
     excluded_fields = {'sample_id', 'assembly_path', 'num_amr_genes', 'num_prophages',
                        'num_plasmids', 'num_amr_genes', 'num_point_mutations', 'amr_classes',
-                       'top_amr_genes', 'mdr_status', 'n50', 'assembly_length', 'gc_percent',
+                       'top_amr_genes', 'mdr_status', 'mdr_classes', 'mdr_status_all_classes',
+                       'num_acquired_amr_genes', 'n50', 'assembly_length', 'gc_percent',
                        'num_contigs', 'assembly_quality', 'busco_complete_pct',
                        'busco_duplicated_pct', 'busco_summary', 'mlst_st', 'mlst_scheme',
                        'serovar', 'inc_groups', 'mob_types', 'num_lytic', 'num_lysogenic',
@@ -5994,13 +6023,7 @@ def main():
         if sample in amr_data:
             row.update(amr_data[sample])
         else:
-            row.update({
-                'num_amr_genes': 0,
-                'num_point_mutations': 0,
-                'amr_classes': '-',
-                'mdr_status': 'No',
-                'top_amr_genes': '-'
-            })
+            row.update({k: v for k, v in AMR_EMPTY.items() if k != 'amrfinder_stx_genes'})
 
         # Mobile elements
         if sample in mobsuite_data:
@@ -6118,7 +6141,8 @@ def main():
         # Typing
         'mlst_st', 'mlst_scheme', 'serovar',
         # AMR
-        'num_amr_genes', 'num_point_mutations', 'amr_classes', 'mdr_status', 'top_amr_genes',
+        'num_amr_genes', 'num_acquired_amr_genes', 'num_point_mutations', 'amr_classes',
+        'mdr_classes', 'mdr_status', 'mdr_status_all_classes', 'top_amr_genes',
         # Plasmids
         'num_plasmids', 'inc_groups', 'mob_types',
         # Phages

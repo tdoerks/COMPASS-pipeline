@@ -21,6 +21,9 @@ Two subcommands, because DIAMOND itself runs in a container on the cluster:
     prep    build the query FASTA + id map from geNomad output
     report  parse DIAMOND output into per-region calls and the cross-tab
 
+Run 'prep' via run_terl_harvest.sbatch on a compute node, not on a Beocat
+headnode -- it walks ~17k small files.
+
 Between them, run DIAMOND (see run_terl_screen.sbatch). Use --very-sensitive:
 TerL is divergent enough that default mode misses real homologs, which is
 exactly the error that would make a prophage look terminase-free.

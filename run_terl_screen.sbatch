@@ -7,9 +7,13 @@
 #
 # Screen COMPASS prophage proteins against the TerL reference set.
 #
-# Run bin/screen_prophage_terl.py prep FIRST (it only reads small TSV/FASTA
-# files, so it is fine on the headnode in a screen session), then submit this.
-# Afterwards run the matching 'report' subcommand -- the final line prints it.
+# Run run_terl_harvest.sbatch FIRST (it does the harvest + prep steps on a
+# compute node), then submit this. Afterwards run the matching 'report'
+# subcommand -- the final line prints it.
+#
+# Do NOT run any of these steps on a Beocat headnode (icr-clymene /
+# icr-helios): they walk ~17k small files and heavy I/O on a shared login node
+# degrades the cluster for everyone.
 #
 # --very-sensitive is deliberate: TerL is divergent, and DIAMOND's default
 # mode misses real homologs. A missed homolog here looks like "this prophage

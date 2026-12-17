@@ -52,10 +52,27 @@ set -euo pipefail
 
 REPO=/fastscratch/tylerdoe/COMPASS-phage-therapy
 RUN=/fastscratch/tylerdoe/COMPASS-runs/new_set
-WORK=$RUN/terl_tree
+WORK=$RUN/terl_tree_${REFSET:-all}
 
 REPS=$RUN/terl98_reps.faa
-REFS=$REPO/assets/terl_reference_114.faa
+REFS_ALL=$REPO/assets/terl_reference_114.faa
+REF_TSV=$REPO/assets/terl_reference_114.tsv
+
+# Which references to include. Set REFSET when submitting:
+#   sbatch --export=ALL,REFSET=entero run_terl_tree.sbatch
+#
+#   all     all 114 references. Maximum context, but the archaeal/cyanophage/
+#           firmicute TerLs share little alignable sequence with enterobacterial
+#           ones, so MAFFT produces a very gappy alignment and trimAl then keeps
+#           only the universal core. Measured on the first run: 3,380 columns
+#           -> 179 after trimming, against 247 taxa. FEWER SITES THAN TAXA, so
+#           support is weak exactly where it matters.
+#   entero  enterobacterial + other gammaproteobacterial references only
+#           (host_group in the reference TSV). Much less gappy, so far more
+#           columns survive trimming. This is the one to interpret.
+#   none    cluster representatives only, no references. Best column retention,
+#           but nothing to anchor the tree to and no outgroup to root on.
+REFSET=${REFSET:-all}
 
 MAFFT_IMG=$RUN/mafft.sif
 TRIMAL_IMG=$RUN/trimal.sif
@@ -64,7 +81,7 @@ IQTREE_IMG=$RUN/iqtree2.sif
 mkdir -p "$WORK"
 cd "$WORK"
 
-for f in "$REPS" "$REFS"; do
+for f in "$REPS" "$REFS_ALL"; do
     if [ ! -s "$f" ]; then
         echo "ERROR: $f not found" >&2
         echo "  reps come from: summarize_terl_clusters.py --extract 0.98" >&2
@@ -86,9 +103,47 @@ pull "$IQTREE_IMG" "staphb/iqtree2:2.4.0"
 
 BIND="--bind $RUN --bind $REPO"
 
-echo "== input =="
+# Build the reference subset for this REFSET.
+REFS=$WORK/refs_${REFSET}.faa
+case "$REFSET" in
+  all)
+    cp "$REFS_ALL" "$REFS"
+    ;;
+  none)
+    : > "$REFS"
+    ;;
+  entero)
+    python3 - "$REFS_ALL" "$REF_TSV" "$REFS" <<'PYSUB'
+import sys
+faa, tsv, out = sys.argv[1:4]
+keep = set()
+with open(tsv) as fh:
+    header = fh.readline().rstrip("\n").split("\t")
+    ti, gi = header.index("tip"), header.index("host_group")
+    for line in fh:
+        f = line.rstrip("\n").split("\t")
+        if len(f) > max(ti, gi) and f[gi] in ("enterobacterial", "other_gammaproteo"):
+            keep.add(f[ti])
+written, emit = 0, False
+with open(faa) as fh, open(out, "w") as oh:
+    for line in fh:
+        if line.startswith(">"):
+            emit = line[1:].split()[0] in keep
+            written += emit
+        if emit:
+            oh.write(line)
+print(f"  reference subset: {written} of {len(keep)} gammaproteobacterial tips")
+PYSUB
+    ;;
+  *)
+    echo "ERROR: REFSET must be all, entero or none (got '$REFSET')" >&2
+    exit 1
+    ;;
+esac
+
+echo "== input (REFSET=$REFSET) =="
 echo "  cluster representatives : $(grep -c '>' "$REPS")"
-echo "  references              : $(grep -c '>' "$REFS")"
+echo "  references              : $(grep -c '>' "$REFS" || echo 0)"
 
 cat "$REPS" "$REFS" > "$WORK/terl_combined.faa"
 echo "  combined                : $(grep -c '>' "$WORK/terl_combined.faa")"
@@ -122,6 +177,17 @@ apptainer exec $BIND "$TRIMAL_IMG" trimal \
     -out "$WORK/terl_trimmed.faa" \
     -automated1 \
     -htmlout "$WORK/terl_trimmed.html"
+
+TRIMMED_COLS=$(awk '/^>/{if(seen)exit; seen=1; next}
+    {c+=length($0)} END{print c}' "$WORK/terl_trimmed.faa")
+NTIPS=$(grep -c '>' "$WORK/terl_combined.faa")
+echo "  columns after trimming: $TRIMMED_COLS (from $(awk '/^>/{if(s)exit; s=1; next}
+    {c+=length($0)} END{print c}' "$WORK/terl_aln.faa"))"
+echo "  taxa: $NTIPS"
+if [ "$TRIMMED_COLS" -lt "$NTIPS" ]; then
+    echo "  WARNING: fewer alignment columns than taxa -- support will be weak."
+    echo "           Try REFSET=entero, or trimAl -gt 0.5 instead of -automated1."
+fi
 
 if [ ! -s "$WORK/terl_trimmed.faa" ]; then
     echo "ERROR: trimAl produced an empty alignment -- -automated1 can strip" >&2

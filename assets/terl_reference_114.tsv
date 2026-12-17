@@ -1,0 +1,115 @@
+tip	gene_id	organism	host_group	locus	accession	length	is_terminase	description
+REF_Natrialba_phage_PhiCh1	65066942	Natrialba phage PhiCh1	archaeal	terL	YP_010078033	554	yes	terminase large subunit
+REF_Tetrasphaera_phage_TJE1	14297446	Tetrasphaera phage TJE1	actinobacterial	terL	YP_007237932	728	yes	large terminase
+REF_Gordonia_phage_GTE2	10874211	Gordonia phage GTE2	actinobacterial	terL	YP_004678772	559	yes	terminase large subunit
+REF_Tsukamurella_phage_TPA2	10271085	Tsukamurella phage TPA2	actinobacterial	terL	YP_004286250	553	yes	terminase large subunit
+REF_Halobacterium_phage_phiH	62571561	Halobacterium phage phiH	archaeal	terL	YP_009981809	553	yes	terminase large subunit
+REF_Halobacterium_phage_ChaoS9	65066855	Halobacterium phage ChaoS9	archaeal	terL	YP_010077950	548	yes	terminase large subunit
+REF_Rhizobium_phage_16_3	6654074	Rhizobium phage 16-3	other	terL	YP_002117560	525	yes	terminase large subunit
+REF_Listeria_phage_P35	5601817	Listeria phage P35	firmicute	terL	YP_001468786	440	yes	terminase large subunit
+REF_Roseobacter_phage_RDJL_Phi_1	10511800	Roseobacter phage RDJL Phi 1	other	terL	YP_004421831	452	yes	terminase large subunit
+REF_Staphylococcus_phage_phi7401PVL	14515452	Staphylococcus phage phi7401PVL	firmicute	terL	YP_007392386	566	yes	terminase large subunit
+REF_Pseudoalteromonas_phage_H105_1	10351224	Pseudoalteromonas phage H105/1	other	terL	YP_004327112	414	yes	phage terminase large subunit
+REF_Staphylococcus_phage_LH1	65072326	Staphylococcus phage LH1	firmicute	terL	YP_010083312	566	yes	terminase large subunit
+REF_Enterobacteria_phage_2851	56214854	Enterobacteria phage 2851	enterobacterial	terL	YP_009909242	553	yes	terminase large subunit
+REF_Staphylococcus_phage_phiJB	26517019	Staphylococcus phage phiJB	firmicute	terL	YP_009188715	407	yes	terminase large subunit
+REF_Staphylococcus_phage_phiSa119	22112710	Staphylococcus phage phiSa119	firmicute	terL	YP_009103463	553	yes	terminase large subunit
+REF_Serratia_phage_Eta	15957266	Serratia phage Eta	other	terL	YP_008130333	431	yes	terminase large subunit
+REF_Escherichia_phage_P13374	13828538	Escherichia phage P13374	enterobacterial	terL	YP_006906874	568	by_keyword	terminase
+REF_Staphylococcus_phage_phi2958PVL	6965682	Staphylococcus phage phi2958PVL	firmicute	terL	YP_002268005	453	yes	terminase large subunit
+REF_Listeria_phage_PSA	1260359	Listeria phage PSA	firmicute	terL	NP_510983	550	yes	terminase large subunit
+REF_Lactococcus_phage_TP901_1	921033	Lactococcus phage TP901-1	firmicute	terL	NP_112694	462	yes	terminase large subunit
+REF_Staphylococcus_phage_phi7247PVL	55632431	Staphylococcus phage phi7247PVL	firmicute	terL	YP_009829489	553	yes	terminase large subunit
+REF_Staphylococcus_phage_phi5967PVL	14296867	Staphylococcus phage phi5967PVL	firmicute	terL	YP_007237154	553	yes	terminase large subunit
+REF_Cyanophage_PSS2	8207062	Cyanophage PSS2	cyanophage	terL	YP_003084146	497	yes	terminase large subunit
+REF_Iodobacter_phage_PhiPLPE	6779464	Iodobacter phage PhiPLPE	other	terL	YP_002128452	483	yes	terminase large subunit
+REF_Escherichia_phage_Tls	5220006	Escherichia phage Tls	enterobacterial	terL	YP_001285519	523	yes	terminase large subunit
+REF_Vibrio_phage_JA_1	16194932	Vibrio phage JA-1	other_gammaproteo	terL	YP_008126830	870	yes	terminase large subunit
+REF_Erwinia_phage_phiEa100	14297083	Erwinia phage phiEa100	other	terL	YP_007237567	624	yes	terminase large subunit
+REF_Gordonia_phage_GTE5	11459255	Gordonia phage GTE5	actinobacterial	terL	YP_004935746	558	yes	terminase large subunit
+REF_Gordonia_phage_GRU1	11459250	Gordonia phage GRU1	actinobacterial	terL	YP_004935837	558	yes	terminase large subunit
+REF_Erwinia_phage_phiEt88	10351453	Erwinia phage phiEt88	other	terL	YP_004327307	519	yes	terminase large subunit
+REF_Xylella_phage_Xfas53	8672874	Xylella phage Xfas53	other_gammaproteo	terL	YP_003344921	470	by_keyword	terminase family protein
+REF_Escherichia_phage_wV8	7944058	Escherichia phage wV8	enterobacterial	terL	YP_002922840	533	yes	terminase large subunit
+REF_Haemophilus_phage_Aaphi23	2753564	Haemophilus phage Aaphi23	other_gammaproteo	terL	NP_852753	487	yes	terminase large subunit
+REF_Staphylococcus_phage_phiSa2wa_st121mssa	65072865	Staphylococcus phage phiSa2wa_st121mssa	firmicute	terL	YP_010083876	566	yes	terminase large subunit
+REF_Staphylococcus_phage_phiSa2wa_st78	65072797	Staphylococcus phage phiSa2wa_st78	firmicute	terL	YP_010083811	566	yes	terminase large subunit
+REF_Staphylococcus_phage_phiSa2wa_st30	65072731	Staphylococcus phage phiSa2wa_st30	firmicute	terL	YP_010083743	566	yes	terminase large subunit
+REF_Staphylococcus_phage_phiSa2wa_st5	65072652	Staphylococcus phage phiSa2wa_st5	firmicute	terL	YP_010083678	566	yes	terminase large subunit
+REF_Staphylococcus_phage_phiSa2wa_st1	65072587	Staphylococcus phage phiSa2wa_st1	firmicute	terL	YP_010083600	566	yes	terminase large subunit
+REF_Escherichia_phage_DT571_2	54975019	Escherichia phage DT571/2	enterobacterial	terL	YP_009784978	438	yes	terminase large subunit
+REF_Pseudomonas_phage_PaMx25	40079438	Pseudomonas phage PaMx25	other_gammaproteo	terL	YP_009603556	440	yes	putative terminase large subunit
+REF_Pseudomonas_phage_PaMx28	26637125	Pseudomonas phage PaMx28	other_gammaproteo	terL	YP_009210617	494	yes	terminase large subunit
+REF_Pseudomonas_phage_PaMx42	26632299	Pseudomonas phage PaMx42	other_gammaproteo	terL	YP_009205602	537	yes	putative terminase large subunit
+REF_Pseudomonas_phage_PaMx74	26626468	Pseudomonas phage PaMx74	other_gammaproteo	terL	YP_009199443	487	yes	terminase large subunit
+REF_Pseudomonas_phage_PaMx11	26623480	Pseudomonas phage PaMx11	other_gammaproteo	terL	YP_009196255	496	yes	terminase large subunit
+REF_Escherichia_phage_DT57C	24723633	Escherichia phage DT57C	enterobacterial	terL	YP_009149907	438	yes	terminase large subunit
+REF_Synechococcus_phage_S_CBS4	11605318	Synechococcus phage S-CBS4	cyanophage	terL	YP_005098309	454	yes	terminase large subunit
+REF_Synechococcus_phage_S_CBS1	11295033	Synechococcus phage S-CBS1	cyanophage	terL	YP_004934601	627	yes	terminase large subunit
+REF_Synechococcus_phage_S_CBS3	10511737	Synechococcus phage S-CBS3	cyanophage	terL	YP_004421723	627	yes	terminase large subunit
+REF_Synechococcus_phage_S_CBS2	10511657	Synechococcus phage S-CBS2	cyanophage	terL	YP_004421530	507	yes	terminase large subunit
+REF_Listeria_phage_A006	5601865	Listeria phage A006	firmicute	terL	YP_001468842	439	yes	PBSX family terminase large subunit
+REF_Listeria_phage_B054	5601797	Listeria phage B054	firmicute	terL	YP_001468706	486	yes	terminase large subunit
+REF_Listeria_phage_B025	5601657	Listeria phage B025	firmicute	terL	YP_001468641	547	yes	terminase large subunit
+REF_Listeria_phage_A500	5601395	Listeria phage A500	firmicute	terL	YP_001468388	443	yes	terminase large subunit
+REF_Clostridium_phage_phi3626	935781	Clostridium phage phi3626	firmicute	terL	NP_612831	581	yes	terminase large subunit
+REF_Pseudomonas_phage_JG054	79412602	Pseudomonas phage JG054	other_gammaproteo	terL	YP_010719466	440	yes	terminase large subunit
+REF_Stx1_converting_phage_AU6Stx1	56167113	Stx1 converting phage AU6Stx1	enterobacterial	terL	YP_009908161	568	yes	large subunit terminase
+REF_Stx1_converting_phage_AU5Stx1	56167035	Stx1 converting phage AU5Stx1	enterobacterial	terL	YP_009908086	568	yes	large subunit terminase
+REF_Escherichia_phage_Gostya9	54992847	Escherichia phage Gostya9	enterobacterial	terL	YP_009802299	438	yes	terminase large subunit
+REF_Bacillus_phage_phi4J1	26648661	Bacillus phage phi4J1	firmicute	terL	YP_009218135	424	yes	terminase large subunit
+REF_Erwinia_phage_PEp14	11605376	Erwinia phage PEp14	other	terL	YP_005098407	557	yes	putative terminase large subunit
+REF_Rhodococcus_phage_REQ2	11537941	Rhodococcus phage REQ2	actinobacterial	terL	YP_005087046	508	yes	terminase large subunit
+REF_Rhodococcus_phage_RRH1	11537937	Rhodococcus phage RRH1	actinobacterial	terL	YP_005087026	436	yes	terminase large subunit
+REF_Nocardia_phage_NBR1	11536313	Nocardia phage NBR1	other	terL	YP_004957638	590	yes	terminase large subunit
+REF_Staphylococcus_phage_phiPVL_CN125	7967023	Staphylococcus phage phiPVL-CN125	firmicute	terL	YP_002939709	564	yes	terminase large subunit
+REF_Aeromonas_phage_phiO18P	5220131	Aeromonas phage phiO18P	other	terL	YP_001285645	604	yes	terminase large subunit
+REF_Halorubrum_virus_Serpecor1	71931118	Halorubrum virus Serpecor1	archaeal		YP_010355958	563	yes	large subunit terminase TerL
+REF_Halophage_HF1	1733834	Halophage HF1	other		NP_861683	563	yes	putative large subunit terminase TerL
+REF_Glazvirus_inraei	313819318	Glazvirus inraei	other		YP_013613397	471	yes	terminase large subunit (TerL)
+REF_Pseudomonas_phage_Epa40	77609341	Pseudomonas phage Epa40	other_gammaproteo		YP_010597693	531	yes	terminase large subunit
+REF_Pseudomonas_phage_Epa13	58557130	Pseudomonas phage Epa13	other_gammaproteo		YP_009914064	460	yes	terminase large subunit
+REF_Pseudomonas_phage_Epa7	58557066	Pseudomonas phage Epa7	other_gammaproteo		YP_009913976	460	yes	terminase large subunit
+REF_Pseudomonas_phage_Epa14	58556874	Pseudomonas phage Epa14	other_gammaproteo		YP_009913760	460	yes	terminase large subunit
+REF_Salmonella_phage_epsilon34	7353018	Salmonella phage epsilon34	enterobacterial	2	YP_002533461	499	yes	terminase large subunit
+REF_Pseudomonas_phage_Bf7	11605104	Pseudomonas phage Bf7	other_gammaproteo		YP_005098202	599	yes	terminase large subunit
+REF_Proteus_phage_Saba	67876000	Proteus phage Saba	other		YP_009997882	688	yes	terminase large subunit
+REF_Caulobacter_phage_Percy	26796277	Caulobacter phage Percy	other		YP_009225282	602	yes	terminase large subunit
+REF_Lactobacillus_prophage_Lj771	5839513	Lactobacillus prophage Lj771	firmicute		YP_001642371	409	yes	terminase large subunit
+REF_Burkholderia_phage_vB_BceS_AH2	13405247	Burkholderia phage vB_BceS_AH2	other_gammaproteo		YP_006561151	659	yes	terminase large subunit
+REF_Vibrio_phage_VCO139	55803500	Vibrio phage VCO139	other_gammaproteo		YP_009874369	870	yes	terminase large subunit
+REF_Klebsiella_phage_Sugarland	40097768	Klebsiella phage Sugarland	enterobacterial		YP_009621084	438	yes	terminase large subunit
+REF_Lactobacillus_phage_LP65	3197442	Lactobacillus phage LP65	firmicute		YP_164748	488	yes	terminase large subunit
+REF_Rhodococcus_phage_ReqiPepy6	18565591	Rhodococcus phage ReqiPepy6	actinobacterial		YP_009017628	581	yes	terminase large subunit
+REF_Rhodococcus_phage_ReqiPine5	18564196	Rhodococcus phage ReqiPine5	actinobacterial		YP_009016182	553	yes	terminase large subunit
+REF_Rhodococcus_phage_ReqiPoco6	18559726	Rhodococcus phage ReqiPoco6	actinobacterial		YP_009012597	581	yes	terminase large subunit
+REF_Pseudomonas_phage_F8	5237186	Pseudomonas phage F8	other_gammaproteo		YP_001294421	460	yes	terminase large subunit
+REF_Burkholderia_phage_Bcep43	2716813	Burkholderia phage Bcep43	other_gammaproteo	Bcep43-18	NP_958123	507	yes	terminase large subunit
+REF_Burkholderia_phage_Bcep1	2657344	Burkholderia phage Bcep1	other_gammaproteo	Bcep1-19	NP_944327	507	yes	terminase large subunit
+REF_Burkholderia_phage_Bcep781	955741	Burkholderia phage Bcep781	other_gammaproteo	Bcep781-18	NP_705644	507	yes	terminase large subunit
+REF_Bacillus_phage_SP_15	29125194	Bacillus phage SP-15	firmicute		YP_009302414	488	yes	putative terminase large subunit
+REF_Listeria_phage_LP_124	54974541	Listeria phage LP-124	firmicute		YP_009784521	517	yes	terminase large subunit
+REF_Listeria_phage_LP_064	40068115	Listeria phage LP-064	firmicute		YP_009592621	517	yes	terminase large subunit
+REF_Enterococcus_phage_VD13	40067933	Enterococcus phage VD13	firmicute		YP_009592458	267	yes	terminase large subunit
+REF_Listeria_phage_LP_114	19736276	Listeria phage LP-114	firmicute		YP_009045158	447	yes	terminase large subunit
+REF_Listeria_phage_LP_030_3	19735784	Listeria phage LP-030-3	firmicute		YP_009044673	443	yes	terminase large subunit
+REF_Listeria_phage_LP_083_2	19735654	Listeria phage LP-083-2	firmicute		YP_009044544	517	yes	terminase large subunit
+REF_Listeria_phage_LP_026	19686679	Listeria phage LP-026	firmicute		YP_009044184	447	yes	terminase large subunit
+REF_Listeria_phage_LP_048	19685637	Listeria phage LP-048	firmicute		YP_009042881	517	yes	terminase large subunit
+REF_Listeria_phage_LP_125	16838077	Listeria phage LP-125	firmicute		YP_008240054	517	yes	terminase large subunit
+REF_Listeria_phage_LP_037	16837887	Listeria phage LP-037	firmicute		YP_008240573	447	yes	terminase large subunit
+REF_Listeria_phage_LP_030_2	16187248	Listeria phage LP-030-2	firmicute		YP_008126698	550	yes	terminase large subunit
+REF_Caulobacter_phage_CcrSwift	13996860	Caulobacter phage CcrSwift	other		YP_006990058	910	yes	terminase large subunit
+REF_Caulobacter_phage_CcrColossus	13995376	Caulobacter phage CcrColossus	other		YP_006988682	906	yes	terminase large subunit
+REF_Phage_Gifsy_1	5955691	Phage Gifsy-1	other		YP_001700612	643	yes	DNA packaging protein; large terminase subunit; Lambda gpA homolog
+REF_Synechococcus_phage_S_SCSM1	77945908	Synechococcus phage S-SCSM1	cyanophage		YP_010669725	550	yes	terminase large subunit
+REF_Proteus_phage_Privateer	55628426	Proteus phage Privateer	other		YP_009857433	496	by_keyword	terminase
+REF_Nodularia_phage_vB_NpeS_2AV2	55600075	Nodularia phage vB_NpeS-2AV2	other		YP_009830311	592	yes	terminase large subunit
+REF_Ralstonia_phage_RsoP1IDN	54989127	Ralstonia phage RsoP1IDN	other		YP_009798667	605	yes	terminase large subunit
+REF_Stenotrophomonas_phage_vB_SmaS_DLP_5	40096636	Stenotrophomonas phage vB_SmaS_DLP_5	other_gammaproteo		YP_009620003	637	yes	terminase large subunit
+REF_Klebsiella_phage_KP36	26797041	Klebsiella phage KP36	enterobacterial		YP_009225991	533	yes	terminase large subunit
+REF_Clostridium_phage_phiCD211	26737295	Clostridium phage phiCD211	firmicute		YP_009221597	582	by_keyword	Terminase
+REF_Shigella_phage_Shf125875	22277418	Shigella phage Shf125875	enterobacterial		YP_009100712	611	yes	terminase large subunit
+REF_Enterobacteria_phage_vB_EcoS_Rogue1	14182171	Enterobacteria phage vB_EcoS_Rogue1	enterobacterial		YP_007112218	514	yes	terminase large subunit
+REF_Bdellovibrio_phage_phi1402	10894548	Bdellovibrio phage phi1402	other_gammaproteo		YP_004678838	514	yes	large subunit terminase
+REF_Burkholderia_phage_Bcep176	3725972	Burkholderia phage Bcep176	other_gammaproteo	79	YP_355415	570	yes	terminase large subunit

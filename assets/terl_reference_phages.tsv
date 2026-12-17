@@ -1,0 +1,38 @@
+# Curated TerL reference phages for prophage phylogeny.
+#
+# EDIT THIS FILE rather than the script. Columns:
+#   name             short label used in FASTA tip ids (keep newick-safe:
+#                    letters, digits, underscore only)
+#   accession        NNCBI nucleotide accession for the complete genome
+#   expect_organism  substring that MUST appear in NCBI's record title;
+#                    this is the guard against a wrong accession
+#   lifestyle        lytic | temperate   (used to label tips and to serve as
+#                    the lytic outgroup set for the phylogeny)
+#   family           ICTV family. NOTE: the 2022 ICTV reorganization abolished
+#                    Siphoviridae/Myoviridae/Podoviridae, so many classic
+#                    phages now sit in no family at all. "unassigned" entries
+#                    are genuinely unassigned, not unknown to us. VERIFY
+#                    against current ICTV before publishing.
+#   notes            why this phage is in the set
+#
+# ACCESSIONS ARE UNVERIFIED until fetch_terl_reference.py confirms each one
+# against NCBI's record title. Anything that fails that check is dropped with
+# a warning -- fix the accession here and rerun.
+#
+# Tier 1: characterized enterobacterial phages spanning lifestyle + taxonomy.
+# Stx-converting phages are over-represented on purpose: in an E. coli
+# prophage set they are expected to be a large share of the real hits.
+#
+name	accession	expect_organism	lifestyle	family	notes
+lambda	NC_001416.1	Enterobacteria phage lambda	temperate	unassigned	archetypal temperate phage; TerL = gpA
+P2	NC_001895.1	Enterobacteria phage P2	temperate	Peduoviridae	archetypal P2-like temperate
+P22	NC_002371.2	Salmonella phage P22	temperate	unassigned	headful packaging, distinct from lambda cos
+Mu	NC_000929.1	Enterobacteria phage Mu	temperate	unassigned	transposable phage; VERIFY - TerL not annotated as "terminase" in NC_000929.1
+P1	NC_005856.1	Enterobacteria phage P1	temperate	unassigned	plasmid prophage, not integrated
+HK97	NC_002167.1	Enterobacteria phage HK97	temperate	unassigned	capsid fold reference, lambdoid
+933W	NC_000924.1	Enterobacteria phage 933W	temperate	unassigned	Stx2-converting; key for E. coli
+T4	NC_000866.4	Enterobacteria phage T4	lytic	Straboviridae	archetypal lytic myovirus; TerL = gp17
+T7	NC_001604.1	Enterobacteria phage T7	lytic	Autographiviridae	archetypal lytic podovirus; TerL = gp19
+SP6	NC_004831.2	Enterobacteria phage SP6	lytic	Autographiviridae	T7-like, Salmonella host range
+T5	NC_005859.1	Enterobacteria phage T5	lytic	Demerecviridae	large lytic siphovirus
+N4	NC_008720.1	Enterobacteria phage N4	lytic	Schitoviridae	virion-encapsidated RNA polymerase

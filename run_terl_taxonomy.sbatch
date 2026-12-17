@@ -4,6 +4,8 @@
 #SBATCH --time=2:00:00
 #SBATCH --cpus-per-task=1
 #SBATCH --mem=8G
+#SBATCH --mail-user=tylerdoe@ksu.edu
+#SBATCH --mail-type=END,FAIL
 #
 # Attach geNomad ICTV taxonomy to the TerL clusters by walking the per-sample
 # geNomad output -- the fallback when genomad_prophage_summary.tsv is not

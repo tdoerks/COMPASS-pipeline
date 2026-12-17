@@ -51,11 +51,21 @@ UNCLASSIFIED = "unclassified"
 
 
 def ictv_from_taxonomy(tax):
-    """geNomad taxonomy string -> (family, genus). Levels may be missing."""
-    parts = [p.strip() for p in (tax or "").split(";")]
+    """
+    geNomad taxonomy string -> (family, genus, raw, deepest).
+
+    geNomad frequently stops at class (Caudoviricetes) and populates no family
+    or genus at all, so family/genus alone report everything as unclassified
+    and hide the fact that taxonomy WAS assigned. `raw` keeps the whole string
+    and `deepest` the last populated rank, so the real resolution is visible.
+    """
+    raw = (tax or "").strip()
+    parts = [p.strip() for p in raw.split(";")]
     family = parts[6] if len(parts) > 6 and parts[6] else UNCLASSIFIED
     genus = parts[8] if len(parts) > 8 and parts[8] else UNCLASSIFIED
-    return family, genus
+    populated = [p for p in parts if p]
+    deepest = populated[-1] if populated else UNCLASSIFIED
+    return family, genus, raw or UNCLASSIFIED, deepest
 
 
 def load_taxonomy_from_summary(path):
@@ -148,6 +158,7 @@ def main():
         if size_of[cid] < args.min_size:
             continue
         families, genera, samples = Counter(), Counter(), set()
+        deepests, raws = Counter(), Counter()
         for tip in members:
             entry = tip_region.get(tip)
             if not entry:
@@ -160,13 +171,18 @@ def main():
                 n_unmatched += 1
                 families[UNCLASSIFIED] += 1
                 genera[UNCLASSIFIED] += 1
+                deepests[UNCLASSIFIED] += 1
                 continue
             families[hit[0]] += 1
             genera[hit[1]] += 1
+            raws[hit[2]] += 1
+            deepests[hit[3]] += 1
         top_fam = families.most_common(1)[0][0] if families else UNCLASSIFIED
         top_gen = genera.most_common(1)[0][0] if genera else UNCLASSIFIED
         breakdown = "; ".join(f"{f} ({n})" for f, n
                               in families.most_common(args.top_families))
+        top_deepest = deepests.most_common(1)[0][0] if deepests else UNCLASSIFIED
+        top_raw = raws.most_common(1)[0][0] if raws else UNCLASSIFIED
         rows.append({
             "cluster": cid,
             "size": size_of[cid],
@@ -174,13 +190,15 @@ def main():
             "n_samples": len(samples),
             "top_family": top_fam,
             "top_genus": top_gen,
+            "deepest_rank": top_deepest,
             "family_breakdown": breakdown,
+            "top_taxonomy": top_raw,
         })
 
     rows.sort(key=lambda r: -r["size"])
 
     cols = ["cluster", "size", "representative", "n_samples", "top_family",
-            "top_genus", "family_breakdown"]
+            "top_genus", "deepest_rank", "family_breakdown", "top_taxonomy"]
     with open(f"{args.out_prefix}_cluster_taxonomy.tsv", "w") as fh:
         fh.write("\t".join(cols) + "\n")
         for row in rows:
@@ -188,12 +206,13 @@ def main():
 
     # Tip annotation keyed the way the extracted FASTA names them.
     with open(f"{args.out_prefix}_tip_annotation.tsv", "w") as fh:
-        fh.write("tip\tcluster\tsize\tfamily\tgenus\tn_samples\n")
+        fh.write("tip\tcluster\tsize\tfamily\tgenus\tdeepest_rank\t"
+                 "n_samples\n")
         for row in rows:
             tip = f"cluster{row['cluster']}_n{row['size']}_{row['representative']}"
             fh.write(f"{tip}\t{row['cluster']}\t{row['size']}\t"
                      f"{row['top_family']}\t{row['top_genus']}\t"
-                     f"{row['n_samples']}\n")
+                     f"{row['deepest_rank']}\t{row['n_samples']}\n")
 
     print("", file=sys.stderr)
     print(f"clusters reported : {len(rows)}", file=sys.stderr)
@@ -202,11 +221,15 @@ def main():
               f"-- if this is most of them, geNomad seq_name and the derived "
               f"region name disagree", file=sys.stderr)
     print("", file=sys.stderr)
-    print(f"{'cluster':>8} {'size':>6} {'samples':>8}  top family / genus",
+    print(f"{'cluster':>8} {'size':>6} {'samples':>8}  deepest rank assigned",
           file=sys.stderr)
     for row in rows[:15]:
         print(f"{row['cluster']:>8} {row['size']:>6} {row['n_samples']:>8}  "
-              f"{row['top_family']} / {row['top_genus']}", file=sys.stderr)
+              f"{row['deepest_rank']}", file=sys.stderr)
+    all_deep = Counter(r["deepest_rank"] for r in rows)
+    print("\ndeepest rank across reported clusters:", file=sys.stderr)
+    for label, n in all_deep.most_common(8):
+        print(f"  {n:4d}  {label}", file=sys.stderr)
 
 
 if __name__ == "__main__":

@@ -4,6 +4,8 @@
 #SBATCH --time=4:00:00
 #SBATCH --cpus-per-task=2
 #SBATCH --mem=8G
+#SBATCH --mail-user=tylerdoe@ksu.edu
+#SBATCH --mail-type=END,FAIL
 #
 # Harvest TerL from geNomad annotations AND build the DIAMOND query set.
 #

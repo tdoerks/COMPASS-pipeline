@@ -4,6 +4,8 @@
 #SBATCH --time=8:00:00
 #SBATCH --cpus-per-task=16
 #SBATCH --mem=32G
+#SBATCH --mail-user=tylerdoe@ksu.edu
+#SBATCH --mail-type=END,FAIL
 #
 # Screen COMPASS prophage proteins against the TerL reference set.
 #

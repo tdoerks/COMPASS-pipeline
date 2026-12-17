@@ -4,6 +4,8 @@
 #SBATCH --time=2:00:00
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=16G
+#SBATCH --mail-user=tylerdoe@ksu.edu
+#SBATCH --mail-type=END,FAIL
 #
 # PRELIMINARY TerL clustering sweep: CD-HIT at six identity thresholds, to see
 # what group structure is in the 22k prophage TerL proteins before deciding
